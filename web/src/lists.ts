@@ -132,6 +132,11 @@ export function toggleInList(id: string, item: MediaItem) {
 
 /* -------------------------------------------------------------- okuma */
 
+/** Anlık liste durumu (React dışı okuyucular için, ör. native oynatıcı). */
+export function allLists(): UserList[] {
+  return lists;
+}
+
 export function useLists(): UserList[] {
   return useSyncExternalStore(subscribe, () => lists);
 }

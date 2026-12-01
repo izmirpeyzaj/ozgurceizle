@@ -24,6 +24,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import org.json.JSONObject
 import java.io.File
 import java.lang.ref.WeakReference
 
@@ -193,10 +194,28 @@ class MainActivity : TauriActivity() {
       webView.post { webView.evaluateJavascript(js, null) }
     }
 
-    /** Called by PlayerActivity for "next episode"; the page resolves it and reopens the player (nativePlayer.ts). */
-    fun requestNext() {
+    /**
+     * Called by PlayerActivity for "next episode"; the page resolves it and reopens the player (nativePlayer.ts).
+     * [autoCount]: automatic advances in a row without user input (0 when the user asked for it);
+     * it comes back in the next payload so the player can ask "Hâlâ izliyor musun?".
+     */
+    fun requestNext(autoCount: Int = 0) {
+      callPage("window.__ozNativeNext&&window.__ozNativeNext($autoCount)")
+    }
+
+    /** Called by PlayerActivity when the user picks a speed; the page remembers it per profile and content type. */
+    fun reportRate(rate: Float) {
+      callPage("window.__ozNativeRate&&window.__ozNativeRate($rate)")
+    }
+
+    /** Called by PlayerActivity's list dialog; the page adds the title to the list or takes it out. */
+    fun toggleList(id: String) {
+      callPage("window.__ozNativeToggleList&&window.__ozNativeToggleList(${JSONObject.quote(id)})")
+    }
+
+    private fun callPage(js: String) {
       val webView = webViewRef?.get() ?: return
-      webView.post { webView.evaluateJavascript("window.__ozNativeNext&&window.__ozNativeNext()", null) }
+      webView.post { webView.evaluateJavascript(js, null) }
     }
 
     private fun flushProgress() {

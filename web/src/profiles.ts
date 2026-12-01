@@ -29,6 +29,8 @@ const SCOPED_KEYS = new Set([
   'ozgurceizle.tastes.v1',
   'ozgurceizle.audioPref.v1',
   'ozgurceizle.recentSearches.v1',
+  // Native oynatıcının içerik türüne göre hatırladığı oynatma hızı.
+  'ozgurceizle.playbackRate.v1',
 ]);
 
 export type AvatarStyle = 'adventurer' | 'bottts' | 'funEmoji' | 'lorelei' | 'thumbs' | 'bigSmile';
